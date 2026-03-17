@@ -1,0 +1,18 @@
+import request from './index'
+
+export const getDashboard = () => request.get('/api/admin/dashboard')
+export const getUserList = (params) => request.get('/api/admin/user/list', { params })
+export const updateUserStatus = (id, status) => request.put(`/api/admin/user/${id}/status`, { status })
+export const getAdminServiceList = (params) => request.get('/api/admin/service/list', { params })
+export const auditService = (id, data) => request.put(`/api/admin/service/${id}/audit`, data)
+export const getAdminProductList = (params) => request.get('/api/admin/product/list', { params })
+export const auditProduct = (id, data) => request.put(`/api/admin/product/${id}/audit`, data)
+export const getAdminOrderList = (params) => request.get('/api/admin/order/list', { params })
+export const getAdminAdoptionList = (params) => request.get('/api/admin/adoption/list', { params })
+export const auditAdoption = (id, data) => request.put(`/api/admin/adoption/${id}/audit`, data)
+export const getAdminPostList = (params) => request.get('/api/admin/community/post/list', { params })
+export const updatePostStatus = (id, status) => request.put(`/api/admin/community/post/${id}/status`, { status })
+export const addCategory = (data) => request.post('/api/admin/category', data)
+export const updateCategory = (id, data) => request.put(`/api/admin/category/${id}`, data)
+export const deleteCategory = (id) => request.del(`/api/admin/category/${id}`)
+export const getCategoryList = (params) => request.get('/api/admin/category/list', { params })

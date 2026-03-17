@@ -1,0 +1,291 @@
+@use './variables.scss' as *;
+
+/* ==================== 全局重置 ==================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'PingFang SC', 'Helvetica Neue', 'Microsoft YaHei', sans-serif;
+  background-color: $bg-primary;
+  color: $text-primary;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ==================== 滚动条美化 ==================== */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(102, 126, 234, 0.3);
+  border-radius: 3px;
+
+  &:hover {
+    background: rgba(102, 126, 234, 0.5);
+  }
+}
+
+/* ==================== 页面过渡动画 ==================== */
+.fade-slide-enter-active,
+.fade-slide-leave-active {
+  transition: all 0.3s ease;
+}
+
+.fade-slide-enter-from {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.fade-slide-leave-to {
+  opacity: 0;
+  transform: translateY(-20px);
+}
+
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.3s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+/* ==================== Element Plus 样式覆盖 ==================== */
+
+// 按钮 - 主色渐变
+.el-button--primary {
+  background: $primary-gradient;
+  border: none;
+  border-radius: $radius-small;
+  font-weight: 500;
+  letter-spacing: 1px;
+  transition: $transition-base;
+
+  &:hover,
+  &:focus {
+    background: linear-gradient(135deg, #7b8ff5 0%, #8a5db8 100%);
+    border: none;
+    transform: translateY(-1px);
+    box-shadow: $shadow-hover;
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+// 卡片
+.el-card {
+  border-radius: $radius-base;
+  border: none;
+  box-shadow: $shadow-card;
+  transition: $transition-base;
+  overflow: hidden;
+
+  &:hover {
+    box-shadow: $shadow-hover;
+    transform: translateY(-2px);
+  }
+}
+
+// 输入框
+.el-input__wrapper {
+  border-radius: $radius-small;
+  box-shadow: 0 0 0 1px #dcdfe6 inset;
+  transition: $transition-base;
+
+  &:hover {
+    box-shadow: 0 0 0 1px $primary-color inset;
+  }
+
+  &.is-focus {
+    box-shadow: 0 0 0 1px $primary-color inset !important;
+  }
+}
+
+// 对话框
+.el-dialog {
+  border-radius: $radius-large;
+  overflow: hidden;
+
+  .el-dialog__header {
+    padding: 20px 24px;
+    margin: 0;
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  .el-dialog__body {
+    padding: 24px;
+  }
+
+  .el-dialog__footer {
+    padding: 16px 24px;
+    border-top: 1px solid #f0f0f0;
+  }
+}
+
+// 表格
+.el-table {
+  border-radius: $radius-base;
+  overflow: hidden;
+
+  th.el-table__cell {
+    background-color: #f8f9fc !important;
+    color: $text-primary;
+    font-weight: 600;
+  }
+}
+
+// 分页
+.el-pagination {
+  margin-top: 20px;
+  justify-content: center;
+
+  .el-pager li.is-active {
+    background: $primary-gradient;
+    border-radius: $radius-small;
+    color: #fff;
+  }
+}
+
+// 标签
+.el-tag {
+  border-radius: $radius-round;
+  border: none;
+  padding: 0 12px;
+}
+
+// 消息提示
+.el-message {
+  border-radius: $radius-base;
+  border: none;
+  box-shadow: $shadow-card;
+}
+
+/* ==================== 通用工具类 ==================== */
+
+// 毛玻璃卡片
+.glass-card {
+  background: $glass-bg;
+  backdrop-filter: $glass-blur;
+  -webkit-backdrop-filter: $glass-blur;
+  border: $glass-border;
+  border-radius: $radius-base;
+  box-shadow: $shadow-card;
+}
+
+// 渐变文字
+.gradient-text {
+  background: $primary-gradient;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+// 悬浮上移
+.hover-up {
+  transition: $transition-base;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: $shadow-hover;
+  }
+}
+
+// 渐变背景
+.gradient-bg {
+  background: $primary-gradient;
+}
+
+// 文字省略
+.text-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// 多行文字省略
+.text-ellipsis-2 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+// Flex 布局
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.flex-col-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+// 页面容器
+.page-container {
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+// 区域标题
+.section-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: $text-primary;
+  margin-bottom: 20px;
+  position: relative;
+  padding-left: 16px;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 24px;
+    background: $primary-gradient;
+    border-radius: 2px;
+  }
+}
